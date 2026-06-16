@@ -1,6 +1,11 @@
 // Dades dels dinosaures de facts.app — contingut multilingüe (en/ca/es).
 // Camps compartits: slug, name, species, taxonomy, color, emoji i estadístiques numèriques.
 // Camps localitzats dins i18n[lang]: etymology, period, epoch, location, description, facts.
+//
+// NOTA: el frontend ja NO importa aquest fitxer; ara recupera els dinosaures del
+// backend (vegeu src/hooks/useDinosaurs.js i docs/backend.md). Es manté com a font
+// editable de les dades inicials: regenera backend/seed_data.json amb
+//   node --input-type=module -e "import('./src/data/dinosaurs.js').then(m=>console.log(JSON.stringify(m.dinosaurs,null,2)))" > backend/seed_data.json
 
 export const dinosaurs = [
   {

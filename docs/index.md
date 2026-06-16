@@ -13,6 +13,13 @@
 | Pàgines individuals de dinosaures | `/dinosaur/{nom}` | [dinosaur-pages.md](dinosaur-pages.md) |
 | Termes de servei | `/legal/terms-of-service` | [legal.md](legal.md) |
 
+## Arquitectura i posada en marxa
+
+| Tema | Fitxer |
+|------|--------|
+| **Com arrencar el servidor i el projecte en local** | [posada-en-marxa.md](posada-en-marxa.md) |
+| Connexió amb el backend extern (FastAPI + PostgreSQL) | [backend.md](backend.md) |
+
 ## Resum tècnic
 
 - La web bloqueja la recuperació automàtica de contingut (HTTP 403)

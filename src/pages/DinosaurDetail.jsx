@@ -1,12 +1,29 @@
 import { useParams, Link } from 'react-router-dom'
-import { getDinosaur } from '../data/dinosaurs.js'
+import { useDinosaur } from '../hooks/useDinosaurs.js'
 import { stats } from '../data/stats.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
 export default function DinosaurDetail() {
   const { slug } = useParams()
   const { t, lang, locale } = useI18n()
-  const dino = getDinosaur(slug)
+  const { dinosaur: dino, loading, error } = useDinosaur(slug)
+
+  if (loading) {
+    return (
+      <div className="container section">
+        <p className="empty">{t('common.loading')}</p>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="container section">
+        <p className="empty">{t('common.error')}</p>
+        <Link to="/encyclopedia" className="btn">{t('detail.backToEnc')}</Link>
+      </div>
+    )
+  }
 
   if (!dino) {
     return (

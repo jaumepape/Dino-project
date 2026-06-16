@@ -16,6 +16,7 @@ export const translations = {
     lang: { label: 'Language' },
     diet: { carnivore: 'Carnivore', herbivore: 'Herbivore', omnivore: 'Omnivore' },
     stats: { length: 'Length', height: 'Height', weight: 'Weight', speed: 'Speed' },
+    common: { loading: 'Loading dinosaurs…', error: 'Could not load the data. Please check the server and try again.', retry: 'Retry' },
     home: {
       eyebrow: 'The Ultimate Dinosaur Resource',
       titleA: 'The largest and most accurate ',
@@ -99,6 +100,7 @@ export const translations = {
     lang: { label: 'Idioma' },
     diet: { carnivore: 'Carnívor', herbivore: 'Herbívor', omnivore: 'Omnívor' },
     stats: { length: 'Llargada', height: 'Alçada', weight: 'Pes', speed: 'Velocitat' },
+    common: { loading: 'Carregant dinosaures…', error: 'No s\'han pogut carregar les dades. Comprova el servidor i torna-ho a provar.', retry: 'Torna-ho a provar' },
     home: {
       eyebrow: 'The Ultimate Dinosaur Resource',
       titleA: "L'enciclopèdia de dinosaures més ",
@@ -182,6 +184,7 @@ export const translations = {
     lang: { label: 'Idioma' },
     diet: { carnivore: 'Carnívoro', herbivore: 'Herbívoro', omnivore: 'Omnívoro' },
     stats: { length: 'Longitud', height: 'Altura', weight: 'Peso', speed: 'Velocidad' },
+    common: { loading: 'Cargando dinosaurios…', error: 'No se han podido cargar los datos. Comprueba el servidor e inténtalo de nuevo.', retry: 'Reintentar' },
     home: {
       eyebrow: 'The Ultimate Dinosaur Resource',
       titleA: 'La enciclopedia de dinosaurios más ',

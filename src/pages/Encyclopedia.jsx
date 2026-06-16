@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { dinosaurs } from '../data/dinosaurs.js'
+import { useDinosaurs } from '../hooks/useDinosaurs.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import DinoCard from '../components/DinoCard.jsx'
 
@@ -7,6 +7,7 @@ const dietKeys = ['all', 'carnivore', 'herbivore', 'omnivore']
 
 export default function Encyclopedia() {
   const { t } = useI18n()
+  const { dinosaurs, loading, error } = useDinosaurs()
   const [query, setQuery] = useState('')
   const [diet, setDiet] = useState('all')
 
@@ -20,7 +21,7 @@ export default function Encyclopedia() {
       const matchesDiet = diet === 'all' || d.diet === diet
       return matchesQuery && matchesDiet
     })
-  }, [query, diet])
+  }, [dinosaurs, query, diet])
 
   return (
     <div className="container section">
@@ -50,6 +51,12 @@ export default function Encyclopedia() {
         </div>
       </div>
 
+      {error ? (
+        <p className="empty">{t('common.error')}</p>
+      ) : loading ? (
+        <p className="empty">{t('common.loading')}</p>
+      ) : (
+        <>
       <p className="muted small result-count">
         {filtered.length} {filtered.length === 1 ? t('enc.countOne') : t('enc.countMany')}
       </p>
@@ -62,6 +69,8 @@ export default function Encyclopedia() {
         </div>
       ) : (
         <p className="empty">{t('enc.empty')}</p>
+      )}
+        </>
       )}
     </div>
   )

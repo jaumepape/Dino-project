@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
-import { dinosaurs } from '../data/dinosaurs.js'
+import { useDinosaurs } from '../hooks/useDinosaurs.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import DinoCard from '../components/DinoCard.jsx'
 
 export default function Home() {
   const { t } = useI18n()
+  const { dinosaurs } = useDinosaurs()
   const featured = dinosaurs.slice(0, 3)
 
   return (

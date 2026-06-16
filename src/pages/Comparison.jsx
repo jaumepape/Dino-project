@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { dinosaurs } from '../data/dinosaurs.js'
+import { useDinosaurs } from '../hooks/useDinosaurs.js'
 import { stats } from '../data/stats.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
 export default function Comparison() {
   const { t, locale } = useI18n()
+  const { dinosaurs, loading, error } = useDinosaurs()
   const [selected, setSelected] = useState(['allosaurus', 'stegosaurus'])
 
   const toggle = (slug) => {
@@ -28,6 +29,11 @@ export default function Comparison() {
         <p className="muted">{t('cmp.desc')}</p>
       </header>
 
+      {error && <p className="empty">{t('common.error')}</p>}
+      {!error && loading && <p className="empty">{t('common.loading')}</p>}
+
+      {!error && !loading && (
+      <>
       <div className="picker">
         {dinosaurs.map((d) => {
           const active = selected.includes(d.slug)
@@ -79,6 +85,8 @@ export default function Comparison() {
             )
           })}
         </div>
+      )}
+      </>
       )}
     </div>
   )
