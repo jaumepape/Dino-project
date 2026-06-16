@@ -69,6 +69,11 @@ uvicorn app.main:app --reload # arrenca l'API a http://localhost:8000
 | `DELETE` | `/api/dinosaurs/{slug}` | Esborra un dinosaure                |
 | `GET`    | `/health`               | Comprovació de salut                |
 
+> ⚠️ Els endpoints d'escriptura (`POST`/`PUT`/`DELETE`) **no tenen autenticació**.
+> El [panell d'administració](../docs/admin.md) del frontend els consumeix
+> directament, així que cal protegir l'API (xarxa privada, proxy invers o
+> autenticació) abans d'exposar-la públicament.
+
 ## Model de dades
 
 Els camps compartits entre idiomes són columnes (`slug`, `name`, `species`,

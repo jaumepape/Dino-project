@@ -291,6 +291,38 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); letter-spacing: -.01em; }
 .footer-nav a:hover { color: var(--text); }
 .footer-inner .small { width: 100%; margin: 0; }
 
+/* ---------- Admin ---------- */
+.admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.btn-danger { background: #e5484d; color: #fff; }
+.admin-error { background: color-mix(in srgb, #e5484d 14%, var(--surface)); border: 1px solid #e5484d; color: var(--text); border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; }
+.admin-error button { margin-top: 10px; }
+
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.admin-table th, .admin-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.admin-table thead th { background: var(--bg-2); color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover { background: var(--surface-2); }
+.admin-table .num { text-align: right; }
+.admin-table .emoji-cell { font-size: 1.5rem; }
+.admin-table code { background: var(--bg-2); padding: 2px 6px; border-radius: 6px; font-size: .85rem; }
+.admin-table .actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ---------- Admin form ---------- */
+.admin-form-page { max-width: 880px; }
+.admin-form { display: grid; gap: 28px; margin-top: 24px; }
+.form-section { border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+.form-section legend { padding: 0 8px; font-weight: 700; color: var(--accent-2); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-weight: 600; font-size: .9rem; }
+.field-full { grid-column: 1 / -1; }
+.field small { font-size: .8rem; }
+.textarea { resize: vertical; font-family: inherit; line-height: 1.5; }
+.input-color { padding: 4px; height: 44px; cursor: pointer; }
+.input:disabled { opacity: .6; cursor: not-allowed; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .features { grid-template-columns: 1fr; }
@@ -301,4 +333,5 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); letter-spacing: -.01em; }
   .bar-row { grid-template-columns: 90px 1fr; }
   .stat-row { grid-template-columns: 1fr 1fr; }
   .brand-text { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
 }

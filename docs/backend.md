@@ -57,18 +57,23 @@ npm run dev
 
 | Peça                                | Responsabilitat                                                        |
 |-------------------------------------|------------------------------------------------------------------------|
-| `src/api/client.js`                 | `fetch` cap a l'API; resol l'URL base i gestiona els errors HTTP        |
+| `src/api/client.js`                 | `fetch` cap a l'API (lectura i escriptura); resol l'URL base i gestiona els errors HTTP |
 | `src/hooks/useDinosaurs.js`         | Hooks `useDinosaurs()` i `useDinosaur(slug)` amb estats loading/error   |
 | `pages/Home`, `Encyclopedia`, `Comparison`, `DinosaurDetail` | Consumeixen els hooks en comptes d'importar el fitxer estàtic |
+| `pages/admin/AdminList`, `AdminForm` | Panell d'administració: creen, editen i eliminen dinosaures (vegeu [admin.md](admin.md)) |
 
 Els endpoints consumits són:
 
 - `GET /api/dinosaurs` — llista completa (Home, Enciclopèdia, Comparativa)
 - `GET /api/dinosaurs/{slug}` — fitxa individual (Detall del dinosaure)
+- `POST /api/dinosaurs` — crea un dinosaure (panell d'administració)
+- `PUT /api/dinosaurs/{slug}` — actualitza un dinosaure (panell d'administració)
+- `DELETE /api/dinosaurs/{slug}` — elimina un dinosaure (panell d'administració)
 
-La resposta JSON té exactament la mateixa forma que tenia el fitxer estàtic, de
-manera que els components no han hagut de canviar com pinten les dades, només
-d'on les obtenen.
+Les respostes JSON de lectura tenen exactament la mateixa forma que tenia el fitxer
+estàtic, de manera que els components no han hagut de canviar com pinten les dades,
+només d'on les obtenen. Les operacions d'escriptura les fa el [panell
+d'administració](admin.md), que no té autenticació.
 
 ## CORS
 

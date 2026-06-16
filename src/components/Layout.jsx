@@ -48,6 +48,7 @@ export default function Layout() {
             <Link to="/encyclopedia">{t('nav.encyclopedia')}</Link>
             <Link to="/comparison">{t('nav.comparison')}</Link>
             <Link to="/legal/terms-of-service">{t('footer.terms')}</Link>
+            <Link to="/admin">Admin</Link>
           </nav>
           <p className="muted small">{t('footer.rights', { year: new Date().getFullYear() })}</p>
         </div>

@@ -12,6 +12,7 @@
 | Comparativa | `/comparison` | [comparison.md](comparison.md) |
 | Pàgines individuals de dinosaures | `/dinosaur/{nom}` | [dinosaur-pages.md](dinosaur-pages.md) |
 | Termes de servei | `/legal/terms-of-service` | [legal.md](legal.md) |
+| Panell d'administració (sense autenticació) | `/admin` | [admin.md](admin.md) |
 
 ## Arquitectura i posada en marxa
 
@@ -27,3 +28,4 @@
 - Web multilingüe: anglès, català i castellà (selector d'idioma a la capçalera, amb detecció automàtica i persistència)
 - Tema clar/fosc commutable des de la capçalera (respecta la preferència del sistema i es conserva entre sessions)
 - Ofereix models 3D científicament precisos de dinosaures
+- Inclou un panell d'administració sense autenticació (`/admin`) per crear, editar i eliminar dinosaures (vegeu [admin.md](admin.md))
